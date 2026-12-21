@@ -16,8 +16,9 @@ Creating a civilization is one expression of that ambition, not the limit of it.
 | CivilizationAPI | The shared interface: describe the people, intelligence, resources and capabilities involved. |
 | Civilization Runtime | The engine: coordinate the work and connect intended results with observable outcomes. |
 
-The layers describe a direction for future implementation. They are not implemented
-APIs, a working runtime, or a deployed product.
+The layers describe a direction for future implementation, not deployed APIs or
+a production runtime. The repository's first implementation is the offline
+community-energy simulation documented in the README.
 
 ## From imagination to creation
 
@@ -36,8 +37,8 @@ it must own every model, robot, factory or organization itself.
 - Connect intelligence with the resources needed to create tangible outcomes.
 - Keep the result inspectable: what was intended, what happened, and what was created.
 
-The first implementation, programming language and protocol format remain open.
-This publication contains the concept and its design direction only.
+The demo uses Python and versioned local JSON records. It is a narrow experiment,
+not a commitment to a future protocol or implementation language.
 
 ## Origin and launch media
 
