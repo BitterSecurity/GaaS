@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "community": "Example village",
+  "supply_kwh": 100,
+  "consumers": [
+    {"id": "homes", "demand_kwh": 70, "priority": 2},
+    {"id": "clinic", "demand_kwh": 30, "priority": 0},
+    {"id": "school", "demand_kwh": 30, "priority": 1}
+  ],
+  "policy": {"allow_simulation": true, "max_allocation_kwh": 90}
+}

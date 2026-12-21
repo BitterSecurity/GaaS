@@ -33,6 +33,40 @@ The ambition is civilization-scale. The first milestone is an offline community-
 
 *First, let's make the tests pass.*
 
+## Offline community-energy demo
+
+The repository includes a local, simulation-only CLI requiring Python 3. No packages,
+network service, real energy measurements, or physical systems are involved. From
+the repository root:
+
+```sh
+python3 -m gaas plan examples/community.json > plan.json
+# Inspect plan.json and its policy before consenting.
+python3 -m gaas approve plan.json --by "Alice" --consent "I consent to simulate this plan" > approval.json
+python3 -m gaas simulate plan.json approval.json > evidence.json
+python3 -m gaas replay evidence.json
+```
+
+The example allocates 90 kWh: 30 to the clinic, 30 to the school and 30 to
+homes, leaving 40 kWh of demand unmet and 10 kWh of supply unused. Inputs are
+whole non-negative kWh for a single modeled period. Lower numeric priority is
+served first; consumer IDs break ties lexicographically. Each consumer receives
+up to its demand until supply or the policy's total allocation cap is exhausted.
+There is no fairness, storage, grid physics, or time-series model.
+
+The scenario must explicitly set `allow_simulation` to `true` and a
+`max_allocation_kwh` limit. Planning remains available when simulation is
+disallowed, but approval and simulation are refused. Approval records the named
+person's exact consent and a SHA-256 digest of the complete plan; changing the
+plan requires a new approval. Evidence includes the plan, approval, per-consumer
+results and totals. Replay recomputes them and checks the entire record; it does
+not execute external actions.
+
+These local JSON files are inspectable, not signed or access-controlled. Anyone
+who can edit them can fabricate an approval or replace a whole evidence record;
+the digest detects mismatches, not identity or authenticity. Keep the records
+and any trusted reference hashes separately if provenance matters.
+
 ## Three layers
 
 - **GaaS:** The platform that translates human intent into verifiable outcomes.
@@ -59,7 +93,7 @@ The prompts: [YC Requests for Startups — Winter 2027](https://www.ycombinator.
 | AI for the Air-Gapped Economy | Local-first, offline deployment |
 | Own Your Intelligence | Bring-your-own-model and organizational learning |
 
-**Bingo: 11/11 themes referenced. Production-ready implementations: 0/11.**
+**Bingo: 11/11 themes referenced. Production-ready implementations: 0/11.** The offline energy demo is a simulation, not a production implementation.
 
 ## CivilizationAPI primitives
 
