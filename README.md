@@ -1,3 +1,5 @@
+> **Not a Bitter Security product.** This repository is an experimental community-energy and civilization-tools project. It is not part of [bittersecurity.com](https://bittersecurity.com/), Decepticon, or the security research line. Do not treat it as a company offering.
+
 Inspired by [**YC RFS Winter 2027**](https://www.ycombinator.com/rfs).
 
 https://github.com/user-attachments/assets/597f1a15-ba4d-432c-9776-ddffb4d9139c
